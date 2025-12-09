@@ -58,7 +58,7 @@ struct GlobalConfig {
     bool enable_dest_device_affinity = false;
     size_t eic_max_block_size = 64UL * 1024 * 1024;
     EndpointStoreType endpoint_store_type = EndpointStoreType::SIEVE;
-    int ib_pcie_relaxed_ordering = 0; // 0: off, 1: on
+    int ib_pcie_relaxed_ordering = 0;  // 0: off, 1: on
 };
 
 void loadGlobalConfig(GlobalConfig &config);

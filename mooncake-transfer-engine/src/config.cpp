@@ -305,15 +305,15 @@ void loadGlobalConfig(GlobalConfig &config) {
         }
     }
 
-    const char *ib_relaxed_ordering_env = std::getenv("MC_IB_PCIE_RELAXED_ORDERING");
+    const char *ib_relaxed_ordering_env =
+        std::getenv("MC_IB_PCIE_RELAXED_ORDERING");
     if (ib_relaxed_ordering_env) {
         int val = atoi(ib_relaxed_ordering_env);
         if (val == 0 || val == 1)
             config.ib_pcie_relaxed_ordering = val;
         else
-            LOG(WARNING)
-                << "Ignore value from environment variable "
-                   "MC_IB_PCIE_RELAXED_ORDERING, it should be 0 or 1";
+            LOG(WARNING) << "Ignore value from environment variable "
+                            "MC_IB_PCIE_RELAXED_ORDERING, it should be 0 or 1";
     }
 }
 
@@ -363,7 +363,8 @@ void dumpGlobalConfig() {
     LOG(INFO) << "max_wr = " << config.max_wr;
     LOG(INFO) << "max_inline = " << config.max_inline;
     LOG(INFO) << "mtu_length = " << mtuLengthToString(config.mtu_length);
-    LOG(INFO) << "ib_pcie_relaxed_ordering = " << config.ib_pcie_relaxed_ordering;
+    LOG(INFO) << "ib_pcie_relaxed_ordering = "
+              << config.ib_pcie_relaxed_ordering;
 }
 
 GlobalConfig &globalConfig() {

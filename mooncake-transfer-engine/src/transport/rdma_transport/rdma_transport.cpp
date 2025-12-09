@@ -135,8 +135,7 @@ int RdmaTransport::registerLocalMemory(void *addr, size_t length,
     static std::once_flag init_flag;
     static int access_rights;
     std::call_once(init_flag, []() {
-        access_rights = IBV_ACCESS_LOCAL_WRITE |
-                        IBV_ACCESS_REMOTE_WRITE |
+        access_rights = IBV_ACCESS_LOCAL_WRITE | IBV_ACCESS_REMOTE_WRITE |
                         IBV_ACCESS_REMOTE_READ;
 
         // Enable PCIe Relaxed Ordering if configured
