@@ -132,9 +132,18 @@ int RdmaTransport::registerLocalMemory(void *addr, size_t length,
                                        bool update_metadata) {
     (void)remote_accessible;
     BufferDesc buffer_desc;
-    const static int access_rights = IBV_ACCESS_LOCAL_WRITE |
-                                     IBV_ACCESS_REMOTE_WRITE |
-                                     IBV_ACCESS_REMOTE_READ;
+    static std::once_flag init_flag;
+    static int access_rights;
+    std::call_once(init_flag, []() {
+        access_rights = IBV_ACCESS_LOCAL_WRITE |
+                        IBV_ACCESS_REMOTE_WRITE |
+                        IBV_ACCESS_REMOTE_READ;
+
+        // Enable PCIe Relaxed Ordering if configured
+        if (globalConfig().ib_pcie_relaxed_ordering == 1) {
+            access_rights |= IBV_ACCESS_RELAXED_ORDERING;
+        }
+    });
 
     bool do_pre_touch = context_list_.size() > 0 &&
                         std::thread::hardware_concurrency() >= 4 &&
