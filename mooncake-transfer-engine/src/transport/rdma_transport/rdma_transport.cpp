@@ -139,7 +139,6 @@ int RdmaTransport::registerLocalMemory(void *addr, size_t length,
                         IBV_ACCESS_REMOTE_READ;
 
         // Enable PCIe Relaxed Ordering if configured
-        // PCIe Relaxed Ordering can improve performance by allowing out-of-order completion
         if (globalConfig().ib_pci_relaxed_ordering == 1) {
             access_rights |= IBV_ACCESS_RELAXED_ORDERING;
         }
