@@ -138,8 +138,8 @@ int RdmaTransport::registerLocalMemory(void *addr, size_t length,
         access_rights = IBV_ACCESS_LOCAL_WRITE | IBV_ACCESS_REMOTE_WRITE |
                         IBV_ACCESS_REMOTE_READ;
 
-        // Enable PCIe Relaxed Ordering if configured
-        if (globalConfig().ib_pci_relaxed_ordering == 1) {
+        // Enable IB Relaxed Ordering if configured
+        if (globalConfig().ib_relaxed_ordering == 1) {
             access_rights |= IBV_ACCESS_RELAXED_ORDERING;
         }
     });
